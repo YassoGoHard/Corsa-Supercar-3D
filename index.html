@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Corsa Supercar 3D — Tutto sbloccato</title>
-<meta name="claude:search" content="Gioco di corse 3D: 7 piste da sbloccare, gare da 10 auto su 2-3 giri, meteo con pioggia, campionato a punti, di tipi diversi, scia, danni, personalizzazione, sfide giornaliere, musica arcade e potenziamenti fino alla supercar. Comandi touch.">
+<title>Supercar Racing 3D — Everything Unlocked</title>
+<meta name="claude:search" content="3D racing game: 7 tracks to unlock, 10-car races over 2-3 laps, rainy weather, points championship, slipstream, damage, customisation, daily challenges, arcade music and upgrades up to a supercar. Touch controls.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--ink:#14161f;--mut:#5b6070;--acc:#d81f2a;--ov:rgba(10,12,20,.6);--ovt:#fff;--card:#eceef5;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -61,46 +61,46 @@ input{font:inherit;font-weight:700;width:100%;padding:11px 14px;border:2px solid
 <body>
 <div id="hud" hidden><span id="pos"></span><span id="lap"></span><span id="time"></span><span id="spd"></span><span id="dmg"></span><span id="gap"></span></div>
 <canvas id="map" width="208" height="208" hidden></canvas>
-<button id="pauseBtn" hidden aria-label="Pausa">⏸</button><button id="restartBtn" hidden aria-label="Ricomincia gara">↻</button><button id="musicBtn" aria-label="Musica arcade: attiva o silenzia" title="Musica arcade (M)">🔊</button>
+<button id="pauseBtn" hidden aria-label="Pause">⏸</button><button id="restartBtn" hidden aria-label="Restart race">↻</button><button id="musicBtn" aria-label="Arcade music: turn on or mute" title="Arcade music (M)">🔊</button>
 <div id="big"></div><div id="drift"></div>
-<div id="pad" hidden><div><button class="arrow" data-k="l" aria-label="Sterza a sinistra">◀</button><button class="arrow" data-k="r" aria-label="Sterza a destra">▶</button></div><div><button data-k="b">Freno</button><button data-k="t" id="tb">Turbo</button></div></div>
-<section class="panel" id="menu"><h2>Corsa Supercar</h2><p class="note">🔓 Versione tutto sbloccato: tutte le piste aperte, auto al massimo, portafoglio pieno.</p><b id="mm"></b>
-<div class="list"><button id="saveBtn" class="go">💾 Salva partita</button></div><p class="note" id="saveInfo"></p>
-<h3>🏆 Campionato</h3><div id="champMenu"></div>
-<h3>🏁 Gare singole</h3><p class="note">◀ ▶ Sterza con le frecce: tienile premute per curvare di più. In curva devi sterzare tu, altrimenti la macchina va dritta e finisce fuori pista!</p><div class="list" id="tracks"></div>
-<div class="list"><button id="os">🔧 Negozio auto</button><button id="oc">🎨 Personalizza auto e pilota</button><button id="osave">💾 Salvataggio: esporta / importa</button></div>
-<h3>📅 Sfide di oggi</h3><div class="list" id="challenges"></div>
-<h3>🏆 Migliori giri locali</h3><div id="localRank"></div><p class="note">Classifica locale: i tempi sono salvati solo su questo telefono, nessun server online.</p></section>
-<section class="panel" id="custom" hidden><h2>🎨 Personalizza</h2>
-<label>Nome pilota<input id="pname" maxlength="14" placeholder="Tu" autocomplete="off"></label>
-<h3>Colore auto</h3><div class="swatches" id="colors"></div>
-<h3>Livrea</h3><div class="list" id="liveries"></div>
-<h3>Colore cerchi</h3><div class="swatches" id="rims"></div>
-<h3>Casco pilota</h3><div class="swatches" id="helmets"></div>
-<button id="cback" class="go">Torna al menu</button></section>
-<section class="panel" id="shop" hidden><h2>Negozio auto</h2><b id="sm"></b><div class="list" id="parts"></div><p class="note">I danni contano solo in gara: ammaccata vai più lento, ma alla prossima partenza l'auto è come nuova, gratis.</p><button id="back" class="go">Torna alle gare</button></section>
-<section class="panel" id="pause" hidden><h2>Pausa</h2><div class="list"><button id="resume" class="go">▶ Riprendi</button><button id="psave">💾 Salva partita</button><button id="prestart">↻ Ricomincia gara</button><button id="pmenu">Menu e negozio</button></div></section>
-<section class="panel" id="res" hidden><h2 id="rt"></h2><p id="rp"></p><p id="rextra"></p><table id="rank"></table><h3>🏆 Migliori giri locali su questa pista</h3><div id="resRank"></div><div class="list"><button id="champNext" class="go" hidden>🏆 Classifica campionato</button><button id="again" class="go">Rigioca</button><button id="tomenu">Menu e negozio</button></div></section>
-<section class="panel" id="champ" hidden><h2>🏆 Campionato</h2><p id="champInfo"></p><table id="champTable"></table><div class="list"><button id="champGo" class="go">▶ Prossima gara</button><button id="champQuit">Abbandona campionato</button><button id="champMenuBtn">Menu</button></div></section>
-<section class="panel" id="savePanel" hidden><h2>💾 Salvataggio</h2><p id="saveState"></p><div class="list"><button id="saveNow" class="go">💾 Salva partita ora</button><button id="exportBtn">📤 Esporta salvataggio (codice)</button></div><label>Codice salvataggio<textarea id="saveCode" rows="4" style="width:100%;font:inherit;border:2px solid var(--card);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)"></textarea></label><div class="list"><button id="importBtn">📥 Importa salvataggio dal codice</button><button id="saveBack">Torna al menu</button></div><p class="note">Copia il codice e conservalo: incollandolo qui recuperi soldi, potenziamenti, sblocchi, record e campionato anche su un altro telefono o browser. Importare sostituisce i progressi attuali.</p></section>
+<div id="pad" hidden><div><button class="arrow" data-k="l" aria-label="Steer left">◀</button><button class="arrow" data-k="r" aria-label="Steer right">▶</button></div><div><button data-k="b">Brake</button><button data-k="t" id="tb">Turbo</button></div></div>
+<section class="panel" id="menu"><h2>Supercar Racing 3D</h2><p class="note">🔓 Everything unlocked: all tracks open, maxed-out car, full wallet.</p><b id="mm"></b>
+<div class="list"><button id="saveBtn" class="go">💾 Save game</button></div><p class="note" id="saveInfo"></p>
+<h3>🏆 Championship</h3><div id="champMenu"></div>
+<h3>🏁 Single races</h3><p class="note">◀ ▶ Steer with the arrows: hold them to turn more. You must steer through corners, or the car goes straight and runs off the track!</p><div class="list" id="tracks"></div>
+<div class="list"><button id="os">🔧 Car shop</button><button id="oc">🎨 Customise car & driver</button><button id="osave">💾 Save data: export / import</button></div>
+<h3>📅 Today's challenges</h3><div class="list" id="challenges"></div>
+<h3>🏆 Best local laps</h3><div id="localRank"></div><p class="note">Local leaderboard: times are saved only on this phone, no online server.</p></section>
+<section class="panel" id="custom" hidden><h2>🎨 Customise</h2>
+<label>Driver name<input id="pname" maxlength="14" placeholder="You" autocomplete="off"></label>
+<h3>Car colour</h3><div class="swatches" id="colors"></div>
+<h3>Livery</h3><div class="list" id="liveries"></div>
+<h3>Wheel colour</h3><div class="swatches" id="rims"></div>
+<h3>Driver helmet</h3><div class="swatches" id="helmets"></div>
+<button id="cback" class="go">Back to menu</button></section>
+<section class="panel" id="shop" hidden><h2>Car shop</h2><b id="sm"></b><div class="list" id="parts"></div><p class="note">Damage only counts during the race: a dented car is slower, but at the next start your car is like new again, for free.</p><button id="back" class="go">Back to races</button></section>
+<section class="panel" id="pause" hidden><h2>Paused</h2><div class="list"><button id="resume" class="go">▶ Resume</button><button id="psave">💾 Save game</button><button id="prestart">↻ Restart race</button><button id="pmenu">Menu & shop</button></div></section>
+<section class="panel" id="res" hidden><h2 id="rt"></h2><p id="rp"></p><p id="rextra"></p><table id="rank"></table><h3>🏆 Best local laps on this track</h3><div id="resRank"></div><div class="list"><button id="champNext" class="go" hidden>🏆 Championship standings</button><button id="again" class="go">Race again</button><button id="tomenu">Menu & shop</button></div></section>
+<section class="panel" id="champ" hidden><h2>🏆 Championship</h2><p id="champInfo"></p><table id="champTable"></table><div class="list"><button id="champGo" class="go">▶ Next race</button><button id="champQuit">Quit championship</button><button id="champMenuBtn">Menu</button></div></section>
+<section class="panel" id="savePanel" hidden><h2>💾 Save data</h2><p id="saveState"></p><div class="list"><button id="saveNow" class="go">💾 Save game now</button><button id="exportBtn">📤 Export save (code)</button></div><label>Save code<textarea id="saveCode" rows="4" style="width:100%;font:inherit;border:2px solid var(--card);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)"></textarea></label><div class="list"><button id="importBtn">📥 Import save from code</button><button id="saveBack">Back to menu</button></div><p class="note">Copy the code and keep it safe: paste it here to restore money, upgrades, unlocks, records and championship on another phone or browser. Importing replaces your current progress.</p></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=Math.random,W=18; // v11: pista allargata di una corsia (14 -> 18)
 const TRACKS=[
-{n:'Campagna',env:'campagna',laps:3,mul:1,sky:0x8fd0ff,ground:0x4fae4a,ai:32,p:[[0,0],[0,90],[40,150],[110,150],[150,100],[120,40],[160,-30],[110,-90],[30,-80]]},
-{n:'Deserto',env:'deserto',laps:3,mul:2,sky:0xffb873,ground:0xd9a85c,ai:45,p:[[0,0],[0,110],[60,130],[60,200],[150,210],[190,140],[130,90],[200,30],[170,-80],[90,-50],[30,-110]]},
-{n:'Città di notte',env:'citta',laps:2,mul:3.5,sky:0x0b1030,ground:0x1f2230,ai:60,p:[[0,0],[0,130],[60,160],[90,220],[180,220],[200,140],[130,100],[200,50],[200,-60],[120,-70],[90,-130],[20,-110]]},
-{n:'Costa del mare',env:'costa',laps:2,mul:5,sky:0x7fd4ff,ground:0xe8d29a,ai:64,p:[[0,0],[0,120],[70,150],[50,230],[140,250],[210,190],[160,120],[230,60],[210,-50],[130,-90],[70,-140],[10,-100]]},
-{n:'Neve in montagna',env:'neve',laps:2,mul:7,sky:0xcfe4ff,ground:0xeef4fb,ai:68,p:[[0,0],[-30,90],[30,150],[-20,220],[80,260],[170,220],[140,140],[220,90],[190,-10],[240,-90],[140,-130],[60,-90],[20,-150]]},
-{n:'Autodromo',env:'autodromo',laps:2,mul:9.5,sky:0x9fd8ff,ground:0x5da85c,ai:72,p:[[0,0],[0,160],[90,190],[90,110],[180,90],[230,170],[300,150],[320,40],[240,-30],[260,-130],[160,-160],[80,-110],[30,-170]]},
-{n:'Porto industriale',env:'porto',laps:2,mul:13,sky:0xffc9a3,ground:0x8b8f96,ai:76,p:[[0,0],[0,110],[80,130],[60,220],[160,240],[240,190],[180,110],[260,50],[240,-60],[150,-100],[190,-180],[80,-170],[20,-110]]}];
+{n:'Countryside',env:'campagna',laps:3,mul:1,sky:0x8fd0ff,ground:0x4fae4a,ai:32,p:[[0,0],[0,90],[40,150],[110,150],[150,100],[120,40],[160,-30],[110,-90],[30,-80]]},
+{n:'Desert',env:'deserto',laps:3,mul:2,sky:0xffb873,ground:0xd9a85c,ai:45,p:[[0,0],[0,110],[60,130],[60,200],[150,210],[190,140],[130,90],[200,30],[170,-80],[90,-50],[30,-110]]},
+{n:'Night City',env:'citta',laps:2,mul:3.5,sky:0x0b1030,ground:0x1f2230,ai:60,p:[[0,0],[0,130],[60,160],[90,220],[180,220],[200,140],[130,100],[200,50],[200,-60],[120,-70],[90,-130],[20,-110]]},
+{n:'Seaside Coast',env:'costa',laps:2,mul:5,sky:0x7fd4ff,ground:0xe8d29a,ai:64,p:[[0,0],[0,120],[70,150],[50,230],[140,250],[210,190],[160,120],[230,60],[210,-50],[130,-90],[70,-140],[10,-100]]},
+{n:'Snowy Mountains',env:'neve',laps:2,mul:7,sky:0xcfe4ff,ground:0xeef4fb,ai:68,p:[[0,0],[-30,90],[30,150],[-20,220],[80,260],[170,220],[140,140],[220,90],[190,-10],[240,-90],[140,-130],[60,-90],[20,-150]]},
+{n:'Racetrack',env:'autodromo',laps:2,mul:9.5,sky:0x9fd8ff,ground:0x5da85c,ai:72,p:[[0,0],[0,160],[90,190],[90,110],[180,90],[230,170],[300,150],[320,40],[240,-30],[260,-130],[160,-160],[80,-110],[30,-170]]},
+{n:'Industrial Port',env:'porto',laps:2,mul:13,sky:0xffc9a3,ground:0x8b8f96,ai:76,p:[[0,0],[0,110],[80,130],[60,220],[160,240],[240,190],[180,110],[260,50],[240,-60],[150,-100],[190,-180],[80,-170],[20,-110]]}];
 const PARTS=[
-['body','🚗 Carrozzeria',800,['Rottame','Utilitaria','Coupé','Gran turismo','Supercar']],
-['engine','⚙️ Motore',400,['Motore stanco','1.6 aspirato','2.0 sport','V8','V12']],
-['tires','🛞 Gomme',250,['Gomme lisce','Stradali','Sportive','Semi slick','Slick da gara']],
-['spoiler','🏁 Spoiler',300,['Nessuno','Piccolo','Sportivo','Ala in carbonio','Ala da gara']],
-['turbo','🔥 Turbo',350,['Senza turbo','Turbo base','Doppio turbo','Nitro','Nitro plus']],
-['brakes','🛑 Freni',200,['Freni vecchi','Freni nuovi','A disco','Ventilati','Carboceramici']]];
+['body','🚗 Body',800,['Wreck','City car','Coupé','Grand tourer','Supercar']],
+['engine','⚙️ Engine',400,['Tired engine','1.6 naturally aspirated','2.0 sport','V8','V12']],
+['tires','🛞 Tyres',250,['Bald tyres','Road tyres','Sport tyres','Semi slick','Racing slicks']],
+['spoiler','🏁 Spoiler',300,['None','Small','Sport','Carbon wing','Racing wing']],
+['turbo','🔥 Turbo',350,['No turbo','Basic turbo','Twin turbo','Nitro','Nitro plus']],
+['brakes','🛑 Brakes',200,['Old brakes','New brakes','Disc brakes','Vented brakes','Carbon-ceramic']]];
 const cost=(i,L)=>Math.round(PARTS[i][2]*[1,2.5,6,14][L]);
 let data={champ:null,savedAt:null,m:0,p:{body:0,engine:0,tires:0,spoiler:0,turbo:0,brakes:0},best:[],unlock:[true],color:null,name:'',ch:null,times:[],livery:0,rim:null,helmet:0xffd23f,musicMuted:false};
 try{const d=JSON.parse(localStorage.getItem('corsa3d-tutto-sbloccato'));if(d&&d.p)data=Object.assign(data,d)}catch(e){}
@@ -116,47 +116,47 @@ delete data.damage;
 if(data.champ&&(!Array.isArray(data.champ.results)||typeof data.champ.idx!=='number'||!data.champ.points))data.champ=null;
 // v9: i record pista diventano miglior giro singolo (i vecchi tempi erano su 1 giro, restano validi e battibili) // v8: i danni contano solo in gara, niente riparazioni a pagamento
 if(typeof data.livery!=='number')data.livery=0;
-const COLORS=[['Originale',null],['Rosso',0xe3262f],['Blu',0x2563eb],['Verde',0x16a34a],['Viola',0x8b3dff],['Giallo',0xffc83d],['Rosa',0xff6ad5],['Nero',0x20232e],['Bianco',0xf2f2f2],['Azzurro',0x27d3ff]];
-const playerName=()=>((data.name||'').trim()||'Tu');
+const COLORS=[['Original',null],['Red',0xe3262f],['Blue',0x2563eb],['Green',0x16a34a],['Purple',0x8b3dff],['Yellow',0xffc83d],['Pink',0xff6ad5],['Black',0x20232e],['White',0xf2f2f2],['Light blue',0x27d3ff]];
+const playerName=()=>((data.name||'').trim()||'You');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save=()=>{try{localStorage.setItem('corsa3d-tutto-sbloccato',JSON.stringify(data))}catch(e){}};
 // Versione tutto sbloccato: piste aperte, auto al massimo, portafoglio pieno (salvataggio separato dalla v17 normale)
 const applyUnlocked=()=>{data.m=Math.max(999999,data.m||0);data.p={body:4,engine:4,tires:4,spoiler:4,turbo:4,brakes:4};data.unlock=TRACKS.map(()=>true)};
 applyUnlocked();save();
-const fmtSaved=ts=>ts?new Date(ts).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'mai';
+const fmtSaved=ts=>ts?new Date(ts).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) :'never';
 function saveGame(manual){data.savedAt=Date.now();save();
- const msg='Partita salvata ✓ '+fmtSaved(data.savedAt);
- const si=$('saveInfo');if(si)si.textContent=msg+' · salvataggio automatico attivo';
+ const msg='Game saved ✓ '+fmtSaved(data.savedAt);
+ const si=$('saveInfo');if(si)si.textContent=msg+' · autosave on';
  const ss=$('saveState');if(ss)ss.textContent=msg;
- if(manual&&!paused){audio();buySnd();const b=$('saveBtn');if(b){const old=b.textContent;b.textContent='✓ Salvata!';setTimeout(()=>b.textContent=old,1600)}}}
+ if(manual&&!paused){audio();buySnd();const b=$('saveBtn');if(b){const old=b.textContent;b.textContent='✓ Saved!';setTimeout(()=>b.textContent=old,1600)}}}
 const exportCode=()=>{saveGame(false);return 'CORSA3D:'+btoa(unescape(encodeURIComponent(JSON.stringify(data))))};
 function importCode(code){try{const raw=String(code||'').trim().replace(/^CORSA3D:/,'');
  const d=JSON.parse(decodeURIComponent(escape(atob(raw))));
  if(!d||!d.p||typeof d.m!=='number')return false;
  data=Object.assign(data,d);if(!Array.isArray(data.unlock))data.unlock=[true];while(data.unlock.length<TRACKS.length)data.unlock.push(false);data.unlock[0]=true;if(!Array.isArray(data.times))data.times=[];for(let i=0;i<TRACKS.length;i++)if(!Array.isArray(data.times[i]))data.times[i]=[];delete data.damage;applyUnlocked();saveGame(false);updateMusicBtn();applyMusicGain();return true}catch(e){return false}}
-const eur=n=>n.toLocaleString('it-IT')+' €';
+const eur=n=>'€'+n.toLocaleString('en-GB');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function dayChallenges(){
  const ds=todayStr();let seed=0;for(const c of ds)seed=(seed*31+c.charCodeAt(0))>>>0;
  const rndS=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const unlocked=data.unlock.filter(Boolean).length,ct=Math.floor(rndS()*unlocked);
  const pool=[
-  {id:'win1',txt:'Vinci 1 gara',target:1,reward:850},
-  {id:'win2',txt:'Vinci 2 gare',target:2,reward:1500},
-  {id:'podium2',txt:'Arriva sul podio 2 volte',target:2,reward:680},
-  {id:'podium3',txt:'Arriva sul podio 3 volte',target:3,reward:1100},
-  {id:'top5',txt:'Arriva tra i primi 5 due volte',target:2,reward:510},
-  {id:'drift5',txt:'Fai 5 derive in totale',target:5,reward:510},
-  {id:'drift12',txt:'Fai 12 derive in totale',target:12,reward:940},
-  {id:'record1',txt:'Batti un tuo record',target:1,reward:760},
-  {id:'race3',txt:'Completa 3 gare',target:3,reward:1000},
-  {id:'race5',txt:'Completa 5 gare',target:5,reward:1000},
-  {id:'slip3',txt:'Supera 3 auto usando la scia',target:3,reward:760},
-  {id:'slip6',txt:'Supera 6 auto usando la scia',target:6,reward:1250},
-  {id:'clean1',txt:'Finisci una gara senza nuovi danni',target:1,reward:850},
-  {id:'comeback',txt:'Rimonta: finisci sul podio partendo ultimo',target:1,reward:1200},
-  {id:'wintrack',txt:'Vinci in '+TRACKS[ct].n,target:1,reward:1000,track:ct},
-  {id:'podiumtrack',txt:'Podio in '+TRACKS[ct].n,target:1,reward:760,track:ct}];
+  {id:'win1',txt:'Win 1 race',target:1,reward:850},
+  {id:'win2',txt:'Win 2 races',target:2,reward:1500},
+  {id:'podium2',txt:'Finish on the podium 2 times',target:2,reward:680},
+  {id:'podium3',txt:'Finish on the podium 3 times',target:3,reward:1100},
+  {id:'top5',txt:'Finish in the top 5 twice',target:2,reward:510},
+  {id:'drift5',txt:'Drift 5 times in total',target:5,reward:510},
+  {id:'drift12',txt:'Drift 12 times in total',target:12,reward:940},
+  {id:'record1',txt:'Beat one of your records',target:1,reward:760},
+  {id:'race3',txt:'Complete 3 races',target:3,reward:1000},
+  {id:'race5',txt:'Complete 5 races',target:5,reward:1000},
+  {id:'slip3',txt:'Overtake 3 cars using slipstream',target:3,reward:760},
+  {id:'slip6',txt:'Overtake 6 cars using slipstream',target:6,reward:1250},
+  {id:'clean1',txt:'Finish a race with no new damage',target:1,reward:850},
+  {id:'comeback',txt:'Comeback: finish on the podium starting last',target:1,reward:1200},
+  {id:'wintrack',txt:'Win at '+TRACKS[ct].n,target:1,reward:1000,track:ct},
+  {id:'podiumtrack',txt:'Podium at '+TRACKS[ct].n,target:1,reward:760,track:ct}];
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rndS()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  return pool.slice(0,3);
 }
@@ -165,7 +165,7 @@ function ensureCh(){
  if(!data.ch||data.ch.date!==ds)data.ch={date:ds,prog:{},done:{}};
  return data.ch;
 }
-const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0').replace('.',',');
+const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0');
 
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(R.domElement); // v14: canvas in pagina (in v13 il commento lo ingoiava: schermo nero)
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(70,1,.5,1700);
@@ -185,15 +185,15 @@ const cyl=(r,h,c,x,y,z,p)=>mesh(new THREE.CylinderGeometry(r,r,h,14),c,x,y,z,p);
 
 // tipi di auto: dimensioni, proporzioni e carattere diversi
 const CARTYPES={
- utilitaria:{w:1.74,h:.62,n:3.95,ch:.6,top:.9,corner:.95,label:'Utilitaria'},
- berlina:{w:1.87,h:.55,n:4.7,ch:.52,top:.97,corner:.95,label:'Berlina'},
+ utilitaria:{w:1.74,h:.62,n:3.95,ch:.6,top:.9,corner:.95,label:'City car'},
+ berlina:{w:1.87,h:.55,n:4.7,ch:.52,top:.97,corner:.95,label:'Sedan'},
  suv:{w:1.97,h:.72,n:4.65,ch:.62,top:.92,corner:.8,label:'SUV'},
  coupe:{w:1.88,h:.48,n:4.5,ch:.45,top:1.03,corner:1.02,label:'Coupé'},
  pickup:{w:2.02,h:.72,n:5.05,ch:.56,top:.9,corner:.82,label:'Pickup'},
- furgone:{w:1.98,h:.92,n:4.9,ch:.66,top:.86,corner:.78,label:'Furgone'},
- sportiva:{w:1.95,h:.43,n:4.5,ch:.42,top:1.07,corner:1.05,label:'Sportiva'},
+ furgone:{w:1.98,h:.92,n:4.9,ch:.66,top:.86,corner:.78,label:'Van'},
+ sportiva:{w:1.95,h:.43,n:4.5,ch:.42,top:1.07,corner:1.05,label:'Sports car'},
  supercar:{w:2.02,h:.39,n:4.75,ch:.38,top:1.12,corner:1.08,label:'Supercar'}};
-const LIVERIES=['Nessuna','Strisce da corsa','Banda laterale','Tetto a contrasto','Fiamme laterali'];
+const LIVERIES=['None','Racing stripes','Side stripe','Contrast roof','Side flames'];
 // ===== v13: auto super realistiche (tutto procedurale, nessun file esterno) =====
 // Riflessi ambientali generati da canvas: cielo, orizzonte luminoso, suolo scuro,
 // sagome di alberi/palazzi: la vernice "specchia" un mondo credibile.
@@ -1075,7 +1075,7 @@ function rollWeather(t){
  return{rain:rnd()<.30,when};
 }
 forecast=TRACKS.map((_,i)=>rollWeather(i));
-const weatherLabel=w=>(w.rain?'🌧 Pioggia':'☀ Asciutto')+' · '+(w.when==='giorno'?'giorno':w.when==='tramonto'?'🌇 tramonto':'🌙 notte');
+const weatherLabel=w=>(w.rain?'🌧 Rain':'☀ Dry')+' · '+(w.when==='giorno'?'day':w.when==='tramonto'?'🌇 sunset':'🌙 night');
 // pioggia: punti che cadono attorno alla camera
 const RAIN_N=900,rainPos=new Float32Array(RAIN_N*3);
 for(let i=0;i<RAIN_N;i++){rainPos[i*3]=(rnd()-.5)*90;rainPos[i*3+1]=rnd()*42;rainPos[i*3+2]=(rnd()-.5)*90}
@@ -1224,7 +1224,7 @@ function applyMusicGain(){
 function updateMusicBtn(){
  const b=$('musicBtn');if(!b)return;
  b.textContent=data.musicMuted?'🔇':'🔊';
- b.setAttribute('aria-label',data.musicMuted?'Musica arcade silenziata: riattiva':'Musica arcade attiva: silenzia');
+ b.setAttribute('aria-label',data.musicMuted?'Arcade music muted: turn on':'Arcade music on: mute');
 }
 function toggleMusic(){
  data.musicMuted=!data.musicMuted;save();updateMusicBtn();audio();applyMusicGain();
@@ -1308,7 +1308,7 @@ const prize=Math.round([850,650,510,410,320,260,200,160,130,100][pos-1]*T.mul*(r
 data.m+=prize+bonus;if(bestLapRace&&(!old||bestLapRace<old))data.best[track]=bestLapRace;
 const extra=[];
 // sblocco pista successiva con podio
-if(pos<=3&&track<TRACKS.length-1&&!data.unlock[track+1]){data.unlock[track+1]=true;extra.push('🔓 Hai sbloccato la pista '+TRACKS[track+1].n+'!')}
+if(pos<=3&&track<TRACKS.length-1&&!data.unlock[track+1]){data.unlock[track+1]=true;extra.push('🔓 You unlocked the track '+TRACKS[track+1].n+'!')}
 // classifica locale (solo questo telefono, nessun server)
 if(bestLapRace)data.times[track].push({n:playerName(),t:Math.round(bestLapRace*100)/100,d:todayStr()});
 data.times[track].sort((a,b)=>a.t-b.t);data.times[track]=data.times[track].slice(0,5);
@@ -1318,26 +1318,26 @@ for(const c of dayChallenges()){
  const inc=c.id==='wintrack'?(pos===1&&track===c.track?1:0):c.id==='podiumtrack'?(pos<=3&&track===c.track?1:0):(ev[c.id]||0);
  if(!inc||ch.done[c.id])continue;
  ch.prog[c.id]=Math.min(c.target,(ch.prog[c.id]||0)+inc);
- if(ch.prog[c.id]>=c.target){ch.done[c.id]=true;data.m+=c.reward;extra.push('📅 Sfida completata: '+c.txt+' (+'+eur(c.reward)+')')}}
+ if(ch.prog[c.id]>=c.target){ch.done[c.id]=true;data.m+=c.reward;extra.push('📅 Challenge complete: '+c.txt+' (+'+eur(c.reward)+')')}}
 if(champRace&&data.champ&&!champCounted){champCounted=true;
  all.forEach((a,i)=>{const key=a.you?'__player':a.name;data.champ.points[key]=(data.champ.points[key]||0)+CHAMP_POINTS[i]});
  data.champ.results.push({track,pos});data.champ.idx++;
- extra.push('🏆 Campionato: +'+CHAMP_POINTS[pos-1]+' punti (gara '+data.champ.idx+'/'+TRACKS.length+')');
+ extra.push('🏆 Championship: +'+CHAMP_POINTS[pos-1]+' points (race '+data.champ.idx+'/'+TRACKS.length+')');
  if(data.champ.idx>=TRACKS.length&&!data.champ.awarded){data.champ.awarded=true;
   const st=champStandings(),fp=st.findIndex(r=>r.you)+1,cp=CHAMP_PRIZES[fp-1]||600;
-  data.m+=cp;extra.push(fp===1?'🏆🏆 CAMPIONE! Trofeo e premio '+eur(cp)+'!':'🏆 Campionato finito: '+fp+'º in classifica generale, premio '+eur(cp))}}
+  data.m+=cp;extra.push(fp===1?'🏆🏆 CHAMPION! Trophy and prize '+eur(cp)+'!':'🏆 Championship finished: #'+fp+' overall, prize '+eur(cp))}}
 saveGame(false);
 $('champNext').hidden=!champRace;$('again').hidden=champRace;
 $('rextra').textContent=extra.join(' ');
 $('resRank').innerHTML='<table>'+data.times[track].map((e,i)=>'<tr><td>'+(i+1)+'º</td><td>'+esc(e.n)+'</td><td>'+esc(e.d)+'</td><td>'+clock(e.t)+'</td></tr>').join('')+'</table>';
 if(pos===1)winJingle();else loseJingle();
-$('rt').textContent=(pos===1?'🏁 Hai vinto!':'🏁 Sei arrivato '+pos+'º')+' · '+T.n+' ('+raceLaps+' giri, '+weatherLabel(weather)+')';
-$('rp').textContent='Premio '+eur(prize)+' · Tempo totale '+clock(t)+' · Miglior giro '+(bestLapRace?clock(bestLapRace):'—')+(bonus?'. Nuovo record sul giro: bonus '+eur(bonus)+'!':old?'. Record sul giro da battere: '+clock(data.best[track]):'. Primo record sul giro registrato.');
-$('rank').innerHTML=all.map((a,i)=>'<tr class="'+(a.you?'me':'')+'"><td>'+(i+1)+'º</td><td>'+esc(a.name)+'</td><td>'+(i===0?clock(a.t):'+'+(a.t-all[0].t).toFixed(1).replace('.',',')+'s')+'</td></tr>').join('');
+$('rt').textContent=(pos===1?'🏁 You won!':'🏁 You finished #'+pos)+' · '+T.n+' ('+raceLaps+' laps, '+weatherLabel(weather)+')';
+$('rp').textContent='Prize '+eur(prize)+' · Total time '+clock(t)+' · Best lap '+(bestLapRace?clock(bestLapRace):'—')+(bonus?'. New lap record: bonus '+eur(bonus)+'!':old?'. Lap record to beat: '+clock(data.best[track]):'. First lap record set.');
+$('rank').innerHTML=all.map((a,i)=>'<tr class="'+(a.you?'me':'')+'"><td>'+(i+1)+'º</td><td>'+esc(a.name)+'</td><td>'+(i===0?clock(a.t):'+'+(a.t-all[0].t).toFixed(1)+'s')+'</td></tr>').join('');
 setTimeout(()=>{if(mode==='done'){$('res').hidden=false;$('hud').hidden=true}},900)}
 
 function update(dt){
-if(count>0){count-=dt;const cn=count>.4?Math.ceil(count-.4):0;setTxt('big',String(cn||'Via!'));if(cn!==lastCount){lastCount=cn;tone(cn?440:880,cn?.15:.45,'square',.14);if(!cn)horn(.05)}if(count<=0)setTxt('big','')}
+if(count>0){count-=dt;const cn=count>.4?Math.ceil(count-.4):0;setTxt('big',String(cn||'GO!'));if(cn!==lastCount){lastCount=cn;tone(cn?440:880,cn?.15:.45,'square',.14);if(!cn)horn(.05)}if(count<=0)setTxt('big','')}
 else if(bigUntil>0&&time>bigUntil){bigUntil=-1;setTxt('big','')}
 const go=count<=.4;if(!go)return;
 time+=dt;
@@ -1393,7 +1393,7 @@ if(racing){
 me.latV=me.v*Math.sin(me.psi||0)+(me.pushV||0);
 me.drift+=(((me.drifting?me.steerSm*.34:0))-me.drift)*(1-Math.exp(-dt*4.2)); // muso extra solo in deriva
 if(me.drifting&&!wasDrifting)raceDrifts++;wasDrifting=me.drifting;
-const driftTxt=me.drifting?'DERIVA! +TURBO':(slipOn?'💨 SCIA!':'');
+const driftTxt=me.drifting?'DRIFT! +TURBO':(slipOn?'💨 SLIPSTREAM!':'');
 if(driftTxt)driftShowUntil=time+.9;
 setTxt('drift',driftTxt||(time<driftShowUntil?_txtCache.drift||'':''));
 if(me.drifting&&Math.random()<.7)burst(me.g.position,0xcccccc,3,3,.7,.35);
@@ -1506,23 +1506,23 @@ if(racing){
 const lapIdx=Math.floor(Math.max(0,me.s)/len);
 if(lapIdx>(me.lapIdx||0)&&lapIdx<raceLaps){me.lapIdx=lapIdx;lastLapT=time-lapStart;lapStart=time;
  if(lastLapT>5&&(!bestLapRace||lastLapT<bestLapRace))bestLapRace=lastLapT;
- showBig(lapIdx===raceLaps-1?'Ultimo giro!':'Giro '+(lapIdx+1),1.6);
+ showBig(lapIdx===raceLaps-1?'Final lap!':'Lap '+(lapIdx+1),1.6);
  tone(lapIdx===raceLaps-1?1180:880,.25,'triangle',.16)}
 if(me.s>=raceLaps*len){me.done=time-(me.s-raceLaps*len)/Math.max(1,me.v);showBig('🏁',2);finish()}
 hudT-=dt;
 if(hudT<=0){hudT=.12; // v10: HUD ~8 volte/sec, niente flicker
 const pos=1+ais.filter(a=>a.done||a.s>me.s).length;
-setTxt('pos',playerName()+' '+pos+'º di 10');
-setTxt('lap','Giro '+Math.min(raceLaps,Math.floor(Math.max(0,me.s)/len)+1)+'/'+raceLaps+(weather.rain?' 🌧':''));
+setTxt('pos',playerName()+' '+'#'+pos+' of 10');
+setTxt('lap','Lap '+Math.min(raceLaps,Math.floor(Math.max(0,me.s)/len)+1)+'/'+raceLaps+(weather.rain?' 🌧':''));
 setTxt('time',clock(time));setTxt('spd',Math.round(me.v*3.6)+' km/h');
 const dmg=Math.round((me.damage||0)*100);
-setTxt('dmg',dmg>2?'🔧 Danni '+dmg+'%':'');$('dmg').style.display=dmg>2?'':'none';
+setTxt('dmg',dmg>2?'🔧 Damage '+dmg+'%':'');$('dmg').style.display=dmg>2?'':'none';
 const ahead=ais.filter(a=>!a.done&&a.s>me.s).sort((x,y)=>x.s-y.s)[0];
 const behind=ais.filter(a=>!a.done&&a.s<me.s).sort((x,y)=>y.s-x.s)[0];
 const fmt=(a,sign)=>{const ld=Math.floor(Math.max(0,a.s)/len)-Math.floor(Math.max(0,me.s)/len);
- return ld!==0?sign+Math.abs(ld)+(Math.abs(ld)>1?' giri ':' giro ')+a.name
- :sign+((Math.abs(a.s-me.s))/Math.max(me.v,12)).toFixed(1).replace('.',',')+'s '+a.name};
-setTxt('gap',((pos===1?'In testa':ahead?fmt(ahead,'+'):'')+(behind?'  ·  '+fmt(behind,'−'):'')+(lastLapT?'  ·  Ultimo giro '+clock(lastLapT):'')+(bestLapRace?'  ·  Migliore '+clock(bestLapRace):'')).trim());
+ return ld!==0?sign+Math.abs(ld)+(Math.abs(ld)>1?' laps ':' lap ')+a.name
+ :sign+((Math.abs(a.s-me.s))/Math.max(me.v,12)).toFixed(1)+'s '+a.name};
+setTxt('gap',((pos===1?'Leading':ahead?fmt(ahead,'+'):'')+(behind?'  ·  '+fmt(behind,'−'):'')+(lastLapT?'  ·  Last lap '+clock(lastLapT):'')+(bestLapRace?'  ·  Best '+clock(bestLapRace):'')).trim());
 drawMap();
 setTxt('tb','Turbo '+Math.round(Math.max(0,energy)*100)+'%')}}}
 
@@ -1542,38 +1542,38 @@ function showChamp(){
  $('champ').hidden=false;$('hud').hidden=$('pad').hidden=true;
  $('map').hidden=$('pauseBtn').hidden=$('restartBtn').hidden=true;
  const c=data.champ,st=champStandings();
- $('champTable').innerHTML='<tr><td><b>Pos</b></td><td><b>Pilota</b></td><td><b>Punti</b></td></tr>'+
+ $('champTable').innerHTML='<tr><td><b>Pos</b></td><td><b>Driver</b></td><td><b>Points</b></td></tr>'+
   st.map((r,i)=>'<tr class="'+(r.you?'me':'')+'"><td>'+(i+1)+'º</td><td>'+esc(r.name)+'</td><td>'+r.pts+'</td></tr>').join('');
- if(!c){$('champInfo').textContent='Torneo su tutte e 7 le piste in ordine, punti 25/18/15/12/10/8/6/4/2/1 e premio finale fino a '+eur(CHAMP_PRIZES[0])+'.';
-  $('champGo').textContent='🏁 Inizia il campionato';$('champQuit').hidden=true}
+ if(!c){$('champInfo').textContent='Tournament over all 7 tracks in order, points 25/18/15/12/10/8/6/4/2/1 and a final prize up to '+eur(CHAMP_PRIZES[0])+'.';
+  $('champGo').textContent='🏁 Start championship';$('champQuit').hidden=true}
  else if(c.idx>=TRACKS.length){const fp=st.findIndex(r=>r.you)+1;
-  $('champInfo').textContent=(fp===1?'🏆🏆 Sei il CAMPIONE! ':'Campionato finito: sei arrivato '+fp+'º. ')+'Premio finale già accreditato.';
-  $('champGo').textContent='🏁 Nuovo campionato';$('champQuit').hidden=true}
- else{$('champInfo').textContent='Gara '+(c.idx+1)+' di '+TRACKS.length+': '+TRACKS[c.idx].n+' ('+TRACKS[c.idx].laps+' giri, '+weatherLabel(forecast[c.idx])+'). Punti 25/18/15/12/10/8/6/4/2/1.';
-  $('champGo').textContent='▶ Corri in '+TRACKS[c.idx].n;$('champQuit').hidden=false}
+  $('champInfo').textContent=(fp===1?'🏆🏆 You are the CHAMPION! ':'Championship finished: you came #'+fp+'. ')+'Final prize already paid.';
+  $('champGo').textContent='🏁 New championship';$('champQuit').hidden=true}
+ else{$('champInfo').textContent='Race '+(c.idx+1)+' of '+TRACKS.length+': '+TRACKS[c.idx].n+' ('+TRACKS[c.idx].laps+' laps, '+weatherLabel(forecast[c.idx])+'). Points 25/18/15/12/10/8/6/4/2/1.';
+  $('champGo').textContent='▶ Race at '+TRACKS[c.idx].n;$('champQuit').hidden=false}
  ui();
 }
 function ui(){
-$('mm').textContent=$('sm').textContent='Portafoglio: '+eur(data.m);
-$('saveInfo').textContent='Ultimo salvataggio: '+fmtSaved(data.savedAt)+' · salvataggio automatico attivo';
+$('mm').textContent=$('sm').textContent='Wallet: '+eur(data.m);
+$('saveInfo').textContent='Last saved: '+fmtSaved(data.savedAt)+' · autosave on';
 {const c=data.champ,cm=$('champMenu');cm.innerHTML='';
  const b=document.createElement('button');b.className='go';b.style.width='100%';
- b.innerHTML=!c?'<span>🏆 Inizia il campionato<small>7 piste in ordine, punti e premio finale fino a '+eur(CHAMP_PRIZES[0])+'</small></span>'
-  :c.idx>=TRACKS.length?'<span>🏆 Campionato finito<small>Guarda la classifica finale o ricomincia</small></span>'
-  :'<span>🏆 Continua il campionato<small>Gara '+(c.idx+1)+'/'+TRACKS.length+': '+TRACKS[c.idx].n+' · sei '+(champStandings().findIndex(r=>r.you)+1)+'º in classifica</small></span>';
+ b.innerHTML=!c?'<span>🏆 Start championship<small>7 tracks in order, points and final prize up to '+eur(CHAMP_PRIZES[0])+'</small></span>'
+  :c.idx>=TRACKS.length?'<span>🏆 Championship finished<small>View final standings or start again</small></span>'
+  :'<span>🏆 Continue championship<small>Race '+(c.idx+1)+'/'+TRACKS.length+': '+TRACKS[c.idx].n+' · you are #'+(champStandings().findIndex(r=>r.you)+1)+' in the standings</small></span>';
  b.onclick=()=>{audio();clickSnd();showChamp()};cm.append(b)}
 $('tracks').innerHTML='';
 TRACKS.forEach((T,i)=>{const b=document.createElement('button'),locked=!data.unlock[i];
 b.innerHTML=locked
- ?'<span>🔒 '+T.n+'<small>Arriva sul podio in '+TRACKS[i-1].n+' per sbloccarla</small></span><span>🔒</span>'
- :'<span>'+T.n+'<small>'+T.laps+' giri · '+weatherLabel(forecast[i])+' · Vittoria '+eur(Math.round(850*T.mul*(T.laps>=3?1.6:1.35)))+(data.best[i]?', record giro '+clock(data.best[i]):'')+'</small></span><span>▶</span>';
+ ?'<span>🔒 '+T.n+'<small>Finish on the podium at '+TRACKS[i-1].n+' to unlock it</small></span><span>🔒</span>'
+ :'<span>'+T.n+'<small>'+T.laps+' laps · '+weatherLabel(forecast[i])+' · Win '+eur(Math.round(850*T.mul*(T.laps>=3?1.6:1.35)))+(data.best[i]?', lap record '+clock(data.best[i]):'')+'</small></span><span>▶</span>';
 b.disabled=locked;
 b.onclick=()=>{if(data.unlock[i])start(i)};$('tracks').append(b)});
 // personalizzazione
 if(document.activeElement!==$('pname'))$('pname').value=data.name||'';
 $('colors').innerHTML='';
 COLORS.forEach(([nm,hex])=>{const b=document.createElement('button');
-b.title=nm;b.setAttribute('aria-label','Colore '+nm);
+b.title=nm;b.setAttribute('aria-label','Colour '+nm);
 b.style.background=hex===null?'linear-gradient(135deg,#8a5a36,#3b82f6,#e3262f)':'#'+hex.toString(16).padStart(6,'0');
 if(data.color===hex)b.className='sel';
 b.onclick=()=>{data.color=hex;save();audio();clickSnd();garage();ui()};$('colors').append(b)});
@@ -1582,15 +1582,15 @@ $('liveries').innerHTML='';
 LIVERIES.forEach((nm,i)=>{const b=document.createElement('button');
 b.innerHTML='<span>'+nm+'</span><span>'+(data.livery===i?'✓':'')+'</span>';
 b.onclick=()=>{data.livery=i;save();audio();clickSnd();garage();ui()};$('liveries').append(b)});
-const RIMS=[['Originali',null],['Neri',0x14161c],['Argento',0xc4c8d0],['Oro',0xffc83d],['Rossi',0xe3262f],['Azzurri',0x27d3ff]];
+const RIMS=[['Original',null],['Black',0x14161c],['Silver',0xc4c8d0],['Gold',0xffc83d],['Red',0xe3262f],['Light blue',0x27d3ff]];
 $('rims').innerHTML='';
-RIMS.forEach(([nm,hex])=>{const b=document.createElement('button');b.title=nm;b.setAttribute('aria-label','Cerchi '+nm);
+RIMS.forEach(([nm,hex])=>{const b=document.createElement('button');b.title=nm;b.setAttribute('aria-label','Wheels '+nm);
 b.style.background=hex===null?'linear-gradient(135deg,#6b6b6b,#ffc83d)':'#'+hex.toString(16).padStart(6,'0');
 if(data.rim===hex)b.className='sel';
 b.onclick=()=>{data.rim=hex;save();audio();clickSnd();garage();ui()};$('rims').append(b)});
 const HELMS=[0xffd23f,0xe3262f,0x2563eb,0x16a34a,0xff6ad5,0x20232e,0xf2f2f2,0xff7b54];
 $('helmets').innerHTML='';
-HELMS.forEach(hex=>{const b=document.createElement('button');b.setAttribute('aria-label','Casco');
+HELMS.forEach(hex=>{const b=document.createElement('button');b.setAttribute('aria-label','Helmet');
 b.style.background='#'+hex.toString(16).padStart(6,'0');
 if(data.helmet===hex)b.className='sel';
 b.onclick=()=>{data.helmet=hex;save();audio();clickSnd();garage();ui()};$('helmets').append(b)});
@@ -1602,16 +1602,16 @@ $('challenges').append(d)});
 // classifica locale migliori tempi (solo questo telefono)
 $('localRank').innerHTML=TRACKS.map((T,i)=>'<b>'+T.n+'</b>'+(data.times[i].length
  ?'<table>'+data.times[i].map((e,j)=>'<tr><td>'+(j+1)+'º</td><td>'+esc(e.n)+'</td><td>'+esc(e.d)+'</td><td>'+clock(e.t)+'</td></tr>').join('')+'</table>'
- :'<p class="note">Nessun giro registrato.</p>')).join('');
+ :'<p class="note">No laps recorded yet.</p>')).join('');
 $('parts').innerHTML='';
 PARTS.forEach(([key,label,,names],i)=>{const L=data.p[key],max=L>3,b=document.createElement('button');
-b.innerHTML='<span>'+label+' '+L+'/4<small>'+(max?names[L]+', al massimo':names[L]+', poi '+names[L+1])+'</small></span><b>'+(max?'✓':eur(cost(i,L)))+'</b>';
+b.innerHTML='<span>'+label+' '+L+'/4<small>'+(max?names[L]+', maxed out':names[L]+', next '+names[L+1])+'</small></span><b>'+(max?'✓':eur(cost(i,L)))+'</b>';
 b.disabled=max||data.m<cost(i,L);
 b.onclick=()=>{data.m-=cost(i,L);data.p[key]++;save();audio();buySnd();garage();ui()};$('parts').append(b)})}
 const show=id=>{mode=id;paused=false;document.body.classList.add('inMenu');setTxt('big','');setTxt('drift','');bigUntil=-1;driftShowUntil=0;for(const x of['menu','shop','res','pause','custom','champ','savePanel'])$(x).hidden=x!==id;$('hud').hidden=$('pad').hidden=true;$('map').hidden=$('pauseBtn').hidden=$('restartBtn').hidden=true;ui()};
 $('os').onclick=()=>{audio();clickSnd();show('shop')};$('back').onclick=()=>{clickSnd();show('menu')};
 $('oc').onclick=()=>{audio();clickSnd();show('custom')};
-$('osave').onclick=()=>{audio();clickSnd();$('saveState').textContent='Ultimo salvataggio: '+fmtSaved(data.savedAt);show('savePanel')};$('cback').onclick=()=>{clickSnd();show('menu')};
+$('osave').onclick=()=>{audio();clickSnd();$('saveState').textContent='Last saved: '+fmtSaved(data.savedAt);show('savePanel')};$('cback').onclick=()=>{clickSnd();show('menu')};
 $('again').onclick=()=>start(track);
 $('champNext').onclick=()=>{clickSnd();garage();showChamp()};
 $('tomenu').onclick=()=>{champRace=false;garage();show('menu')};
@@ -1621,13 +1621,13 @@ $('champGo').onclick=()=>{audio();clickSnd();
 $('champQuit').onclick=()=>{data.champ=null;champRace=false;saveGame(false);clickSnd();garage();show('menu')};
 $('champMenuBtn').onclick=()=>{clickSnd();garage();show('menu')};
 $('saveBtn').onclick=()=>{saveGame(true);ui()};
-$('psave').onclick=()=>{saveGame(true);$('psave').textContent='✓ Partita salvata';setTimeout(()=>$('psave').textContent='💾 Salva partita',1600)};
+$('psave').onclick=()=>{saveGame(true);$('psave').textContent='✓ Game saved';setTimeout(()=>$('psave').textContent='💾 Save game',1600)};
 $('saveNow').onclick=()=>{saveGame(true);ui()};
 $('exportBtn').onclick=()=>{const code=exportCode();$('saveCode').value=code;$('saveCode').select();
  if(navigator.clipboard)navigator.clipboard.writeText(code).catch(()=>{});
- $('saveState').textContent='Codice esportato ✓ (copiato se il telefono lo permette): conservalo al sicuro.';buySnd()};
-$('importBtn').onclick=()=>{if(importCode($('saveCode').value)){$('saveState').textContent='Salvataggio importato ✓ '+fmtSaved(data.savedAt);garage();ui();buySnd()}
- else $('saveState').textContent='Codice non valido: controlla di averlo incollato tutto.'};
+ $('saveState').textContent='Code exported ✓ (copied if your phone allows it): keep it safe.';buySnd()};
+$('importBtn').onclick=()=>{if(importCode($('saveCode').value)){$('saveState').textContent='Save imported ✓ '+fmtSaved(data.savedAt);garage();ui();buySnd()}
+ else $('saveState').textContent='Invalid code: check you pasted all of it.'};
 $('saveBack').onclick=()=>{clickSnd();show('menu')};
 function setPaused(v){
  if(mode!=='race')return;paused=v;
